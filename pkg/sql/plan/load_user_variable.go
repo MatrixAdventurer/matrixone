@@ -244,8 +244,7 @@ func (builder *QueryBuilder) bindLoadUserVariableAssignments(
 			return nil, moerr.NewBadFieldErrorf(builder.GetContext(), "internal error: column '%s' does not exist", assignment.target)
 		}
 		if target.GeneratedCol != nil {
-			return nil, moerr.NewInvalidInputf(builder.GetContext(),
-				"the value specified for generated column '%s' in table '%s' is not allowed",
+			return nil, moerr.NewNonDefaultValueForGeneratedColumn(builder.GetContext(),
 				assignment.target, targetTable.Name)
 		}
 		for column := range stmt.Param.NullMap {

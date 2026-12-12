@@ -630,7 +630,7 @@ func (builder *QueryBuilder) bindUpdate(stmt *tree.Update, bindCtx *BindContext,
 				if generatedColumnDefaultAssignment(col, assignment.Expr) {
 					return true, nil
 				}
-				return true, moerr.NewInvalidInputf(builder.compCtx.GetContext(), "the value specified for generated column '%s' in table '%s' is not allowed", assignment.Column, tableDef.Name)
+				return true, moerr.NewNonDefaultValueForGeneratedColumn(builder.compCtx.GetContext(), assignment.Column, tableDef.Name)
 			}
 			return false, nil
 		}

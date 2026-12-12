@@ -169,8 +169,7 @@ func (builder *QueryBuilder) bindExternalScan(
 						return -1, nil, moerr.NewBadFieldErrorf(ctx.GetContext(), "internal error: column '%s' does not exist", colName)
 					}
 					if tableDef.Cols[tbColIdx].GeneratedCol != nil {
-						return -1, nil, moerr.NewInvalidInputf(ctx.GetContext(),
-							"the value specified for generated column '%s' in table '%s' is not allowed",
+						return -1, nil, moerr.NewNonDefaultValueForGeneratedColumn(ctx.GetContext(),
 							colName, tableDef.Name)
 					}
 					colExpr := &plan.Expr{

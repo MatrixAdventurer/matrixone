@@ -3412,8 +3412,7 @@ func (builder *QueryBuilder) appendDedupAndMultiUpdateNodesForBindInsert(
 					// They are recomputed below from the final row image.
 					continue
 				}
-				return 0, moerr.NewInvalidInputf(builder.compCtx.GetContext(),
-					"the value specified for generated column '%s' in table '%s' is not allowed",
+				return 0, moerr.NewNonDefaultValueForGeneratedColumn(builder.compCtx.GetContext(),
 					colName, tableDef.Name)
 			}
 
@@ -5433,7 +5432,7 @@ func (builder *QueryBuilder) getInsertColsFromStmt(astCols tree.IdentifierList, 
 				return nil, moerr.NewBadFieldError(builder.GetContext(), colName, tableDef.Name)
 			}
 			if tableDef.Cols[idx].GeneratedCol != nil {
-				return nil, moerr.NewInvalidInputf(builder.GetContext(), "the value specified for generated column '%s' in table '%s' is not allowed", colName, tableDef.Name)
+				return nil, moerr.NewNonDefaultValueForGeneratedColumn(builder.GetContext(), colName, tableDef.Name)
 			}
 			insertColNames = append(insertColNames, tableDef.Cols[idx].Name)
 		}
@@ -5609,8 +5608,7 @@ func (builder *QueryBuilder) stripGeneratedDefaultCols(astCols tree.IdentifierLi
 				continue
 			}
 			colName := string(astCols[pos])
-			return nil, nil, moerr.NewInvalidInputf(builder.GetContext(),
-				"the value specified for generated column '%s' in table '%s' is not allowed",
+			return nil, nil, moerr.NewNonDefaultValueForGeneratedColumn(builder.GetContext(),
 				colName, tableDef.Name)
 		}
 	}
@@ -5628,8 +5626,7 @@ func (builder *QueryBuilder) stripGeneratedDefaultCols(astCols tree.IdentifierLi
 			}
 			if _, ok := row[pos].(*tree.DefaultVal); !ok {
 				colName := string(astCols[pos])
-				return nil, nil, moerr.NewInvalidInputf(builder.GetContext(),
-					"the value specified for generated column '%s' in table '%s' is not allowed",
+				return nil, nil, moerr.NewNonDefaultValueForGeneratedColumn(builder.GetContext(),
 					colName, tableDef.Name)
 			}
 		}

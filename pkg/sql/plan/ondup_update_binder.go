@@ -169,8 +169,7 @@ func validateOndupUpdateTargets(
 		}
 		if tableDef.Cols[colIdx].GeneratedCol != nil {
 			if _, isDefault := update.Expr.(*tree.DefaultVal); !isDefault {
-				return moerr.NewInvalidInputf(ctx,
-					"the value specified for generated column '%s' in table '%s' is not allowed",
+				return moerr.NewNonDefaultValueForGeneratedColumn(ctx,
 					tableDef.Cols[colIdx].Name, tableDef.Name)
 			}
 		}

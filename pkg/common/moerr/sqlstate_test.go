@@ -71,6 +71,16 @@ func TestUnsupportedPSSqlState(t *testing.T) {
 	require.Equal(t, MysqlErrorMsgRefer[ER_UNSUPPORTED_PS].ErrorMsgOrFormat, err.Error())
 }
 
+func TestNonDefaultValueForGeneratedColumn(t *testing.T) {
+	err := NewNonDefaultValueForGeneratedColumn(t.Context(), "twice", "c_doc_types_12")
+	require.Equal(t, ErrNonDefaultValueForGeneratedColumn, err.ErrorCode())
+	require.Equal(t, ER_NON_DEFAULT_VALUE_FOR_GENERATED_COLUMN, err.MySQLCode())
+	require.Equal(t, "HY000", err.SqlState())
+	require.Equal(t,
+		"invalid input: the value specified for generated column 'twice' in table 'c_doc_types_12' is not allowed",
+		err.Error())
+}
+
 // TestIsRealError pins moerr's code taxonomy: Ok signals, Info and Warning
 // codes are carried by the same type as failures but are not failures. Callers
 // that act on an error -- aborting a transaction, for one -- must be able to

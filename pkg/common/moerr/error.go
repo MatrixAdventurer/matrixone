@@ -176,16 +176,17 @@ const (
 	// keeping ErrNoSuchTable (1146) for query/DML lookups.
 	ErrDropNonExistsTable uint16 = 20345
 	// Reasons an index cannot store a row, and the limits on ignored rows.
-	ErrIndexVectorDimension   uint16 = 20346
-	ErrIndexVectorNonFinite   uint16 = 20347
-	ErrIndexVectorOutOfRange  uint16 = 20348
-	ErrIndexTooManyBadRecords uint16 = 20349
-	ErrIndexAllRowsBad        uint16 = 20350
-	ErrIndexInvalidJSON       uint16 = 20351
-	ErrIndexDatalink          uint16 = 20352
-	ErrBadNullError           uint16 = 20353
-	ErrDupValueInType         uint16 = 20354
-	ErrUnsupportedPS          uint16 = 20355
+	ErrIndexVectorDimension              uint16 = 20346
+	ErrIndexVectorNonFinite              uint16 = 20347
+	ErrIndexVectorOutOfRange             uint16 = 20348
+	ErrIndexTooManyBadRecords            uint16 = 20349
+	ErrIndexAllRowsBad                   uint16 = 20350
+	ErrIndexInvalidJSON                  uint16 = 20351
+	ErrIndexDatalink                     uint16 = 20352
+	ErrBadNullError                      uint16 = 20353
+	ErrDupValueInType                    uint16 = 20354
+	ErrUnsupportedPS                     uint16 = 20355
+	ErrNonDefaultValueForGeneratedColumn uint16 = 20356
 
 	// Group 4: unexpected state and io errors
 	ErrInvalidState                             uint16 = 20400
@@ -555,22 +556,23 @@ var errorMsgRefer = map[uint16]moErrorMsgItem{
 	ErrOutOfRangeValueForColumn:    {ER_WARN_DATA_OUT_OF_RANGE, []string{"22003"}, "Out of range value for column '%-.192s' at row %d"},
 
 	// Group 3: invalid input
-	ErrBadConfig:                    {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "invalid configuration: %s"},
-	ErrInvalidInput:                 {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "invalid input: %s"},
-	ErrSyntaxError:                  {ER_SYNTAX_ERROR, []string{"42000"}, "SQL syntax error: %s"},
-	ErrParseError:                   {ER_PARSE_ERROR, []string{"42000"}, "SQL parser error: %s"},
-	ErrConstraintViolation:          {ER_CHECK_CONSTRAINT_VIOLATED, []string{MySQLDefaultSqlState}, "constraint violation: %s"},
-	ErrBadNullError:                 {ER_BAD_NULL_ERROR, []string{"23000"}, "Column '%-.192s' cannot be null"},
-	ErrDupValueInType:               {ER_DUPLICATED_VALUE_IN_TYPE, []string{MySQLDefaultSqlState}, "Column '%-.100s' has duplicated value '%-.64s' in %s"},
-	ErrUnsupportedPS:                {ER_UNSUPPORTED_PS, []string{MySQLDefaultSqlState}, "This command is not supported in the prepared statement protocol yet"},
-	ErrDuplicateCheckConstraintName: {ER_CHECK_CONSTRAINT_DUP_NAME, []string{MySQLDefaultSqlState}, "Duplicate check constraint name '%-.192s'"},
-	ErrIndexVectorDimension:         {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "vector dimension does not match the index: %s"},
-	ErrIndexVectorNonFinite:         {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "vector has a NaN or infinite element"},
-	ErrIndexVectorOutOfRange:        {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "vector element is out of the range the index stores: %s"},
-	ErrIndexTooManyBadRecords:       {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "the index cannot store more than max_bad_records = %d rows; row %s: %s"},
-	ErrIndexAllRowsBad:              {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "the index cannot store any of the %d rows; row %s: %s"},
-	ErrIndexInvalidJSON:             {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "the text the index parses as JSON is not valid JSON: %s"},
-	ErrIndexDatalink:                {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "the index cannot read the datalink: %s"},
+	ErrBadConfig:                         {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "invalid configuration: %s"},
+	ErrInvalidInput:                      {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "invalid input: %s"},
+	ErrSyntaxError:                       {ER_SYNTAX_ERROR, []string{"42000"}, "SQL syntax error: %s"},
+	ErrParseError:                        {ER_PARSE_ERROR, []string{"42000"}, "SQL parser error: %s"},
+	ErrConstraintViolation:               {ER_CHECK_CONSTRAINT_VIOLATED, []string{MySQLDefaultSqlState}, "constraint violation: %s"},
+	ErrBadNullError:                      {ER_BAD_NULL_ERROR, []string{"23000"}, "Column '%-.192s' cannot be null"},
+	ErrDupValueInType:                    {ER_DUPLICATED_VALUE_IN_TYPE, []string{MySQLDefaultSqlState}, "Column '%-.100s' has duplicated value '%-.64s' in %s"},
+	ErrUnsupportedPS:                     {ER_UNSUPPORTED_PS, []string{MySQLDefaultSqlState}, "This command is not supported in the prepared statement protocol yet"},
+	ErrNonDefaultValueForGeneratedColumn: {ER_NON_DEFAULT_VALUE_FOR_GENERATED_COLUMN, []string{MySQLDefaultSqlState}, "invalid input: the value specified for generated column '%s' in table '%s' is not allowed"},
+	ErrDuplicateCheckConstraintName:      {ER_CHECK_CONSTRAINT_DUP_NAME, []string{MySQLDefaultSqlState}, "Duplicate check constraint name '%-.192s'"},
+	ErrIndexVectorDimension:              {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "vector dimension does not match the index: %s"},
+	ErrIndexVectorNonFinite:              {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "vector has a NaN or infinite element"},
+	ErrIndexVectorOutOfRange:             {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "vector element is out of the range the index stores: %s"},
+	ErrIndexTooManyBadRecords:            {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "the index cannot store more than max_bad_records = %d rows; row %s: %s"},
+	ErrIndexAllRowsBad:                   {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "the index cannot store any of the %d rows; row %s: %s"},
+	ErrIndexInvalidJSON:                  {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "the text the index parses as JSON is not valid JSON: %s"},
+	ErrIndexDatalink:                     {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "the index cannot read the datalink: %s"},
 	// Truncating/dropping an FK-referenced parent is a defined user error, not
 	// an internal failure. Texts, SQLSTATEs and MySQL numbers mirror the
 	// upstream table in mysql_error_define.go (ER_TRUNCATE_ILLEGAL_FK 1701
@@ -2091,6 +2093,10 @@ func NewTableMustHaveVisibleColumn(ctx context.Context) *Error {
 
 func NewUnsupportedPS(ctx context.Context) *Error {
 	return newError(ctx, ErrUnsupportedPS)
+}
+
+func NewNonDefaultValueForGeneratedColumn(ctx context.Context, column, table string) *Error {
+	return newError(ctx, ErrNonDefaultValueForGeneratedColumn, column, table)
 }
 
 func NewMaxPreparedStmtCountReached(ctx context.Context, limit uint64) *Error {

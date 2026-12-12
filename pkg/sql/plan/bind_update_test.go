@@ -20,6 +20,7 @@ import (
 	"testing"
 
 	"github.com/matrixorigin/matrixone/pkg/catalog"
+	"github.com/matrixorigin/matrixone/pkg/common/moerr"
 	"github.com/matrixorigin/matrixone/pkg/container/types"
 	planpb "github.com/matrixorigin/matrixone/pkg/pb/plan"
 	statspb "github.com/matrixorigin/matrixone/pkg/pb/statsinfo"
@@ -27,6 +28,20 @@ import (
 	"github.com/matrixorigin/matrixone/pkg/sql/parsers/tree"
 	"github.com/stretchr/testify/require"
 )
+
+func TestUpdateGeneratedColumnReportsMySQLError(t *testing.T) {
+	ctx := NewMockOptimizer(false, newPlanTestProcess(t)).CurrentContext()
+	stmts, err := mysql.Parse(ctx.GetContext(),
+		"UPDATE constraint_test.t_on_update_gen SET g = 19 WHERE id = 1", 1)
+	require.NoError(t, err)
+	defer stmts[0].Free()
+
+	_, err = BuildPlan(ctx, stmts[0], false, nil)
+	require.Error(t, err)
+	moErr, ok := err.(*moerr.Error)
+	require.True(t, ok)
+	require.Equal(t, moerr.ER_NON_DEFAULT_VALUE_FOR_GENERATED_COLUMN, moErr.MySQLCode())
+}
 
 func TestUpdateChangedRowsPredicateCastsMixedNumericRHS(t *testing.T) {
 	ctx := NewMockOptimizer(false, newPlanTestProcess(t)).CurrentContext()

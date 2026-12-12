@@ -135,6 +135,7 @@ func TestImplicitInsertValuesWithGeneratedColumns(t *testing.T) {
 			name:        "generated value must be default",
 			sql:         "insert into constraint_test.t_on_update_gen values (1, 2, default, current_timestamp)",
 			wantErr:     true,
+			wantMySQL:   moerr.ER_NON_DEFAULT_VALUE_FOR_GENERATED_COLUMN,
 			wantErrText: "invalid input: the value specified for generated column 'g' in table 't_on_update_gen' is not allowed",
 		},
 		{
